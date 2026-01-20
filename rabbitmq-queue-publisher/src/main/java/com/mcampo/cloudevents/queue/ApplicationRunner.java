@@ -1,4 +1,4 @@
-package com.mcampo.cloud_events_poc.messagingrabbitmq;
+package com.mcampo.cloudevents.queue;
 
 import java.util.concurrent.TimeUnit;
 

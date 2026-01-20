@@ -1,4 +1,4 @@
-package com.mcampo.cloud_events_poc;
+package com.mcampo.cloudevents.queue;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

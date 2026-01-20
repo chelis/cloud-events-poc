@@ -1,4 +1,4 @@
-package com.mcampo.cloud_events_poc.messagingrabbitmq;
+package com.mcampo.cloudevents.queue;
 
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;

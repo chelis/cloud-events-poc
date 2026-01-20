@@ -1,1 +1,3 @@
 rootProject.name = 'cloud-events-poc'
+
+include 'rabbitmq-queue-publisher'
