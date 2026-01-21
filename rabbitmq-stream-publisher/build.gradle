@@ -1,0 +1,15 @@
+plugins {
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
+}
+
+description = 'Publishes CloudEvents to RabbitMQ streams'
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'com.rabbitmq:stream-client:0.16.0'
+	implementation 'io.cloudevents:cloudevents-spring:4.0.1'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

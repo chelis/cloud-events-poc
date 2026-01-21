@@ -1,0 +1,1 @@
+implementation 'com.rabbitmq:stream-client:0.16.0'

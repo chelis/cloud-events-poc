@@ -1,3 +1,6 @@
 rootProject.name = 'cloud-events-poc'
 
+
 include 'rabbitmq-queue-publisher'
+include 'rabbitmq-stream-publisher'
+include 'rabbitmq-stream-publisher-spring-amqp'
