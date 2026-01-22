@@ -4,7 +4,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 import com.rabbitmq.stream.Environment;
 import java.time.Duration;
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.rabbit.stream.producer.RabbitStreamTemplate;
 import org.springframework.rabbit.stream.support.StreamAdmin;
 import org.springframework.amqp.rabbit.listener.RabbitListenerContainerFactory;
@@ -12,21 +11,28 @@ import com.rabbitmq.stream.OffsetSpecification;
 import org.springframework.rabbit.stream.listener.StreamListenerContainer;
 import org.springframework.rabbit.stream.config.StreamRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.annotation.EnableRabbit;
-import org.springframework.amqp.support.converter.SimpleMessageConverter;
 
 @Configuration
 @EnableRabbit  
 public class AppConfiguration {
 
+    @Bean
+    public CloudEventStreamMessageConverter cloudEventMessageConverter() {
+        return new CloudEventStreamMessageConverter();
+    }
 
     @Bean
-    RabbitListenerContainerFactory<StreamListenerContainer> rabbitListenerContainerFactory(Environment env) {
+    RabbitListenerContainerFactory<StreamListenerContainer> rabbitListenerContainerFactory(
+            Environment env, 
+            CloudEventStreamMessageConverter messageConverter) {
         StreamRabbitListenerContainerFactory factory = new StreamRabbitListenerContainerFactory(env);
         factory.setConsumerCustomizer((id, builder) -> {
             builder.name("myConsumer")
                     .offset(OffsetSpecification.first())
                     .manualTrackingStrategy();
         });
+        // Note: StreamRabbitListenerContainerFactory doesn't support custom message converters directly
+        // The conversion happens in the listener method parameter binding
         return factory;
     }
 
@@ -50,10 +56,12 @@ public class AppConfiguration {
     }
 
     @Bean
-    public RabbitStreamTemplate rabbitStreamTemplate(Environment env) {
+    public RabbitStreamTemplate rabbitStreamTemplate(
+            Environment env, 
+            CloudEventStreamMessageConverter messageConverter) {
         RabbitStreamTemplate template = new RabbitStreamTemplate(env, "stream.queue1");
         template.setProducerCustomizer((name, builder) -> builder.name("test"));
-    
+        template.setMessageConverter(messageConverter);
         return template;
     }
 }

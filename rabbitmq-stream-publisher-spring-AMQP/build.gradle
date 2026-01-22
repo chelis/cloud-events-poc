@@ -9,6 +9,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'org.springframework.amqp:spring-rabbit-stream:4.0.1'
 	implementation 'com.rabbitmq:stream-client:0.16.0'
+	implementation 'io.cloudevents:cloudevents-core:4.0.1'
+	implementation 'io.cloudevents:cloudevents-json-jackson:4.0.1'
 	implementation 'io.cloudevents:cloudevents-spring:4.0.1'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
